@@ -1,0 +1,112 @@
+1. toString()
+let price = 19;
+let textPrice = price.toString(); // "19"
+Question:
+If I have let total = 50;, what will be the result of total.toString() + " dollars"?
+Answer:
+let total = 50;
+total.toString() + " dollars" 
+total.toString() converts the number 50 into the string "50"
+
+Then string concatenation happens:"50" + " dollars"
+"50 dollars"
+2. toFixed()
+Def:This method rounds a number to a specific number of decimals and returns it as a string. Example:let price = 10.4567;
+let displayPrice = price.toFixed(2); // "10.46" (rounded to 2 places)
+Question:
+If you have a gas price of 3.14159 and you use gasPrice.toFixed(3), what will the result be?
+Ans:
+"3.142" (note: it returns a string, not a number
+3. toPrecision()
+Def: This method returns a string representing the number to a specified total length (significant digits). example: let score = 5.1234;
+let finalScore = score.toPrecision(3); // "5.12" (3 digits total)
+Question:
+If you have let price = 123.456; and you run price.toPrecision(2), what will be the result?
+Ans:
+let price = 123.456;
+price.toPrecision(2);
+"1.2e+2" (string in exponential notation)
+4. Number()
+Explanation: This is a global method used to convert various data types (like strings) into numbers. Example:let input = "42";
+let age = Number(input); // 42 (as a number)
+Question:
+If a user types their budget into a form and you get let budget = "100.50";, what will Number(budget) return?
+Ans:let budget = "100.50";
+Number(budget);
+100.5 (a number, not a string)
+5. parseInt()
+Explanation: This method parses a string and returns the first whole number (integer) it finds.
+Example:let width = "10.75px";
+let size = parseInt(width); // 10 (as a number)
+Question:
+If you have a variable let items = "24 boxes";, what will parseInt(items) return?
+Ans:let items = "24 boxes";
+parseInt(items);
+24 (number)
+6. parseFloat()
+Explanation: This method parses a string and returns a floating-point number (a number with decimals).
+Example:let height = "5.9 feet";
+let value = parseFloat(height); // 5.9
+Question:
+If you have let weight = "75.5 kg";, what will parseFloat(weight) return?
+Ans:let weight = "75.5 kg";
+parseFloat(weight);
+75.5 (number)
+7. Number.isInteger()
+Explanation: This method checks if a value is a whole number (no decimals) and returns true or false.
+Example:Number.isInteger(10);    // true
+Number.isInteger(10.5);  // false
+Question:
+If you are checking a user's quantity input with let qty = 5.0;, what will Number.isInteger(qty) return?
+Ans:let qty = 5.0;
+Number.isInteger(qty);
+true
+8. Number.isSafeInteger()Explanation: This checks if a number is small enough to be represented accurately in JavaScript (between $-(2^{53} - 1)$ and $2^{53} - 1$).Example:Number.isSafeInteger(100); // true
+Number.isSafeInteger(9007199254740992); // false (too big!)
+Question:
+If you are handling a massive ID number like let bigId = 1234567890123456789;, what will Number.isSafeInteger(bigId) return?
+Ans:let bigId = 1234567890123456789;
+Number.isSafeInteger(bigId);
+false
+Exactly! That number is far beyond the maximum safe limit, so JavaScript can't guarantee its precision.
+
+9. Number.isNaN()
+Explanation: This checks if a value is NaN (Not-a-Number). It is a more reliable way to check for math errors.
+Example:let result = "Hello" / 5; 
+Number.isNaN(result); // true
+Question:
+If you have let calculation = 100 / 2;, what will Number.isNaN(calculation) return?
+Ans:let calculation = 100 / 2;
+Number.isNaN(calculation);
+false
+not “Not-a-Number”.
+10. Number.isFinite()
+Explanation: This checks if a value is a finite number (not Infinity, -Infinity, or NaN).
+Example:Number.isFinite(1/0);    // false (it's Infinity)
+Number.isFinite(100.5);  // true
+Question:
+If you have let score = Number.MAX_VALUE * 2;, what will Number.isFinite(score) return?
+Ans:let score = Number.MAX_VALUE * 2;
+Number.isFinite(score);
+false Because Infinity is not a finite number.
+The Challenge:
+Imagine you are building a simple calculator for a coffee shop.
+
+You have a string: let order = "4.75 dollars".
+
+Extract the number from the string.
+
+Add a tip of 2.10 to it.
+
+Format the final total to show only 1 decimal place as a string.
+Ans:let order = "4.75 dollars";
+
+// Extract number
+let amount = parseFloat(order);
+
+// Add tip
+let total = amount + 2.10;
+
+// Format to 1 decimal place (as string)
+let finalTotal = total.toFixed(1);
+"6.9"
